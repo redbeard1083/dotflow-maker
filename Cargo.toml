@@ -1,0 +1,30 @@
+[package]
+name = "dotflow-maker"
+version = "0.1.0"
+edition = "2021"
+description = "Turn a picture into a flowing color-by-letter sheet to fill in with markers"
+license = "MIT"
+repository = "https://github.com/redbeard1083/dotflow-maker"
+readme = "README.md"
+keywords = ["coloring", "flow-art", "dot-art", "printable", "egui"]
+categories = ["graphics", "multimedia::images"]
+build = "build.rs"
+
+[dependencies]
+eframe = "0.37"
+egui = "0.37"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif", "webp"] }
+rfd = "0.18"
+winit = "0.30"
+ab_glyph = "0.2"
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

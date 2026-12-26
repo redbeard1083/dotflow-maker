@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Dotflow Maker
+GenericName=Color-by-letter maker
+Comment=Turn a picture into a flowing color-by-letter sheet for markers
+Exec=dotflow-maker %f
+Icon=io.github.redbeard1083.DotflowMaker
+Terminal=false
+Categories=Graphics;2DGraphics;
+Keywords=flow art;dot art;coloring;markers;color by letter;
+MimeType=image/png;image/jpeg;image/webp;image/bmp;image/gif;
+StartupWMClass=io.github.redbeard1083.DotflowMaker

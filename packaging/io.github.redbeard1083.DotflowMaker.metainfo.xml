@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.redbeard1083.DotflowMaker</id>
+  <name>Dotflow Maker</name>
+  <summary>Turn a picture into a flowing color-by-letter sheet</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.redbeard1083">
+    <name>redbeard1083</name>
+  </developer>
+  <description>
+    <p>
+      Dotflow Maker turns any picture into a printable sheet of letters that follow
+      the shapes of the picture in flowing rows. Each letter stands for one of up to
+      eight colors; fill each letter with the matching marker dot and the picture appears.
+    </p>
+    <ul>
+      <li>Up to 8 colors, picked automatically and renamed to match your markers</li>
+      <li>Letters flow along the edges of each color area, with smaller letters filling the gaps</li>
+      <li>Adjustable letter boldness, size and print gray so markers cover them fully</li>
+      <li>Printable Letter or A4 pages with a color key, plus a finished-look answer key</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.redbeard1083.DotflowMaker.desktop</launchable>
+  <url type="homepage">https://github.com/redbeard1083/dotflow-maker</url>
+  <url type="bugtracker">https://github.com/redbeard1083/dotflow-maker/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/redbeard1083/dotflow-maker/main/docs/screenshot.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-26"/>
+  </releases>
+</component>
