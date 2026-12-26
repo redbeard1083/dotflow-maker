@@ -2,10 +2,8 @@
 #   flatpak-builder --user --install --force-clean build-dir packaging/flatpak/io.github.redbeard1083.DotflowMaker.yml
 id: io.github.redbeard1083.DotflowMaker
 runtime: org.freedesktop.Platform
-runtime-version: '24.08'
+runtime-version: '25.08'
 sdk: org.freedesktop.Sdk
-sdk-extensions:
-  - org.freedesktop.Sdk.Extension.rust-stable
 command: dotflow-maker
 finish-args:
   - --share=ipc
@@ -16,9 +14,11 @@ finish-args:
   - --filesystem=xdg-pictures:ro
   - --filesystem=xdg-download:ro
 build-options:
-  append-path: /usr/lib/sdk/rust-stable/bin
+  # current Rust is installed during the build (the app needs Rust 1.95+)
+  append-path: /run/build/dotflow-maker/cargo/bin
   env:
     CARGO_HOME: /run/build/dotflow-maker/cargo
+    RUSTUP_HOME: /run/build/dotflow-maker/rustup
 modules:
   - name: dotflow-maker
     buildsystem: simple
@@ -27,6 +27,7 @@ modules:
       build-args:
         - --share=network
     build-commands:
+      - curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path
       - cargo build --release --locked
       - install -Dm755 target/release/dotflow-maker /app/bin/dotflow-maker
       - install -Dm644 packaging/io.github.redbeard1083.DotflowMaker.desktop /app/share/applications/io.github.redbeard1083.DotflowMaker.desktop
